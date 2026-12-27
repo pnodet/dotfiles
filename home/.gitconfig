@@ -1,0 +1,185 @@
+[user]
+    name = Paul Nodet
+    email = 5941125+pnodet@users.noreply.github.com
+    username = pnodet
+
+[github]
+    user = pnodet
+
+[core]
+	editor = nvim
+    pager = delta
+    autocrlf = input
+    trustctime = false
+    untrackedCache = true
+    precomposeunicode = false
+    whitespace = -trailing-space
+    excludesFile = ~/.gitignore
+    attributesFile = ~/.gitattributes
+
+[commit]
+    verbose = true
+
+[branch]
+    sort = -committerdate
+
+[color]
+    ui = auto
+
+[column]
+    ui = auto
+
+[apply]
+    whitespace = fix
+
+[diff]
+    renames = copies
+    mnemonicPrefix = true
+    wordRegex = .
+    submodule = log
+    algorithm = histogram
+
+[delta]
+    line-numbers = true
+    side-by-side = true
+    features = side-by-side line-numbers decorations
+    whitespace-error-style = 22 reverse
+
+[fetch]
+    writeCommitGraph = true
+    recurseSubmodules = on-demand
+
+[grep]
+    break = true
+    heading = true
+    lineNumber = true
+    extendedRegexp = true
+
+[help]
+    autocorrect = prompt
+
+[interactive]
+    diffFilter = delta --color-only
+    singleKey = true
+
+[init]
+    defaultBranch = main
+
+[log]
+    abbrevCommit = true
+    follow = true
+    decorate = false
+
+[pack]
+    windowMemory = 2g
+    packSizeLimit = 1g
+
+[pull]
+    rebase = true
+
+[push]
+    default = simple
+    followTags = true
+    autoSetupRemote = true
+
+[merge]
+    log = true
+    summary = true
+    verbosity = 1
+    conflictstyle = zdiff3
+
+[rebase]
+    autoSquash = true
+    autoStash = true
+    updateRefs = true
+
+[rerere]
+    enabled = true
+    autoUpdate = true
+
+[status]
+    submoduleSummary = true
+
+[submodule]
+    recurse = true
+
+[tag]
+    gpgSign = true
+    sort = version:refname
+
+[signing]
+    format = ssh
+
+[gpg]
+    format = ssh
+
+[gpg "ssh"]
+    program = ssh-keygen
+
+[user]
+    signingKey = /Users/pnodet/.ssh/id_rsa
+
+[commit]
+    gpgSign = true
+
+[tag]
+    gpgSign = true
+
+[lfs]
+    enabled = true
+
+[alias]
+    a = add --all
+    ai = add --interactive
+
+    ba = branch --all
+    br = branch --remotes
+    bl = branch --sort=-committerdate --format='%(HEAD) %(color:yellow)%(refname:short)%(color:reset) - %(color:red)%(objectname:short)%(color:reset) - %(contents:subject) - %(authorname) (%(color:green)%(committerdate:relative)%(color:reset))'
+
+    c = commit
+    cm = commit --message
+    cam = commit --all --message
+
+    cl = clone --recursive
+    cld = clone --depth 1
+
+    f = fetch
+    fo = fetch origin
+    fu = fetch upstream
+
+    m = merge
+    ma = merge --abort
+    mc = merge --continue
+    ms = merge --skip
+
+    rb = rebase
+    rba = rebase --abort
+    rbc = rebase --continue
+    rbi = rebase --interactive
+    rbs = rebase --skip
+
+    o = switch
+    om = switch main
+    ob = checkout -b
+
+    ps = push
+    psf = push --force-with-lease
+    psff = push --force
+
+    pl = pull --recurse-submodules
+    pld = pull --recurse-submodules --depth 1
+
+    re = reset
+    rh = reset HEAD
+    reh = reset --hard
+    res = reset --soft
+
+    s = status -s
+    sb = status -s -b
+
+    ss = stash save
+    sa = stash apply
+    sd = stash drop
+    sc = stash clear
+    sl = stash list
+    sp = stash pop

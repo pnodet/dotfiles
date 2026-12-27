@@ -1,87 +1,35 @@
 # dotfiles
 
-## Prerequisites
+macOS setup: Homebrew installs software, [mise](https://mise.jdx.dev) manages
+runtimes, dotfile symlinks and macOS settings.
 
-### Install Xcode Command Line Tools
+- `Brewfile`: formulae, casks, App Store apps
+- `home/`: config files, symlinked into `~`
+- `home/.config/mise/config.toml`: runtimes, symlink list, macOS settings
 
-```sh
-xcode-select --install
-sudo xcodebuild -license accept
-```
+## New Mac
 
-### Install Rosetta 2 (Apple Silicon Macs only)
-
-```sh
-softwareupdate --install-rosetta --agree-to-license
-```
-
-### Install Nix
+Sign in to the App Store first, then:
 
 ```sh
-sh <(curl --proto '=https' --tlsv1.2 -L https://nixos.org/nix/install)
-```
-
-### Enable Nix flakes and nix-command
-
-```sh
-sudo mkdir -p /etc/nix
-echo "experimental-features = nix-command flakes" | sudo tee -a /etc/nix/nix.conf
-```
-
-## Setup
-
-### Clone the repository
-
-```sh
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+eval "$(/opt/homebrew/bin/brew shellenv)"
+brew install mise
 git clone https://github.com/pnodet/dotfiles.git ~/.dotfiles
+mkdir -p ~/.config/mise
+ln -s ~/.dotfiles/home/.config/mise/config.toml ~/.config/mise/config.toml
+mise bootstrap --dry-run
+mise bootstrap
 ```
 
-### Bootstrap Nix Darwin (first time only)
+By hand: SSH keys, `~/.npmrc`, `.env` files, app sign-ins.
 
-For M4 MacBook Pro:
+## Day to day
 
 ```sh
-sudo nix run nix-darwin -- switch --flake ".dotfiles#pnodet-mbp-m4"
+mise dot add ~/.some-config   # manage a new file
+mise dot status               # check the symlinks
+mise upgrade                  # update runtimes
 ```
 
-For M1 MacBook Pro (home server):
-
-```sh
-sudo nix run nix-darwin -- switch --flake ".dotfiles#pnodet-mbp-m1"
-```
-
-### Subsequent updates (after bootstrap)
-
-```sh
-# For M4 MacBook Pro
-sudo darwin-rebuild switch --flake ".dotfiles#pnodet-mbp-m4"
-
-# For M1 MacBook Pro
-sudo darwin-rebuild switch --flake ".dotfiles#pnodet-mbp-m1"
-```
-
-## Post-Setup
-
-### Install zsh4humans and setup shell configuration
-
-Install zsh4humans:
-
-```sh
-if command -v curl >/dev/null 2>&1; then
-  sh -c "$(curl -fsSL https://raw.githubusercontent.com/romkatv/zsh4humans/v5/install)"
-else
-  sh -c "$(wget -O- https://raw.githubusercontent.com/romkatv/zsh4humans/v5/install)"
-fi
-```
-
-Symlink the zshrc configuration:
-
-```sh
-ln -sf ~/.dotfiles/.zshrc ~/.zshrc
-```
-
-Reload your shell:
-
-```sh
-exec zsh
-```
+Never commit secrets: this repo is public.

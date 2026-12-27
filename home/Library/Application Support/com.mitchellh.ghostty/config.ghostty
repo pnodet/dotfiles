@@ -1,0 +1,6 @@
+theme = Catppuccin Frappe
+font-family = "JetBrains Mono nerd-font"
+
+# background-opacity = 0.0
+# background-blur = macos-glass-clear
+# macos-titlebar-style = transparent

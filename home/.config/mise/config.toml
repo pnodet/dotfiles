@@ -1,0 +1,64 @@
+[settings]
+idiomatic_version_file_enable_tools = ["node", "pnpm"]
+
+[settings.dotfiles]
+root = "~/.dotfiles/home"
+
+[tools]
+node = "26.15.1"
+pnpm = "12"
+
+# macOS settings, as set on this Mac on 2026-12-27
+[bootstrap.settings.macos.defaults."com.apple.dock"]
+autohide = true
+orientation = "left"
+tilesize = 45.0
+largesize = 69.0
+magnification = true
+wvous-tr-corner = 11
+wvous-br-corner = 2
+
+[bootstrap.settings.macos.defaults."com.apple.finder"]
+FXPreferredViewStyle = "clmv"
+FXRemoveOldTrashItems = true
+ShowRemovableMediaOnDesktop = true
+ShowExternalHardDrivesOnDesktop = true
+
+[bootstrap.settings.macos.defaults.NSGlobalDomain]
+AppleInterfaceStyleSwitchesAutomatically = true
+NSAutomaticCapitalizationEnabled = false
+NSAutomaticDashSubstitutionEnabled = false
+NSAutomaticPeriodSubstitutionEnabled = true
+NSAutomaticQuoteSubstitutionEnabled = false
+InitialKeyRepeat = 15.0
+KeyRepeat = 2.0
+"com.apple.trackpad.scaling" = 3.0
+"com.apple.mouse.scaling" = 1.5
+"com.apple.sound.beep.feedback" = 0
+
+[bootstrap.settings.macos.defaults."com.apple.AppleMultitouchTrackpad"]
+Clicking = true
+
+[bootstrap.settings.macos.defaults."com.apple.driver.AppleBluetoothMultitouch.trackpad"]
+Clicking = true
+
+[bootstrap.settings.macos.defaults."com.apple.menuextra.clock"]
+FlashDateSeparators = true
+
+[tasks.bootstrap]
+description = "Install everything in the Brewfile"
+run = "/opt/homebrew/bin/brew bundle --no-upgrade --file ~/.dotfiles/Brewfile"
+
+[dotfiles]
+"~/.config/lazygit/config.yml" = {}
+"~/.config/nvim" = {}
+"~/.config/zed/keymap.json" = {}
+"~/.config/zed/settings.json" = {}
+"~/.gitattributes" = {}
+"~/.gitconfig" = {}
+"~/.gitignore" = {}
+"~/.p10k.zsh" = {}
+"~/.zprofile" = {}
+"~/.zshenv" = {}
+"~/.zshrc" = {}
+"~/Library/Application Support/com.mitchellh.ghostty/config.ghostty" = {}

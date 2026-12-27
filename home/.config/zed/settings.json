@@ -1,0 +1,145 @@
+{
+  "agent_servers": {
+    "opencode": {
+      "type": "registry"
+    }
+  },
+  "cli_default_open_behavior": "existing_window",
+  "use_system_window_tabs": true,
+  "preview_tabs": {
+    "enable_preview_from_project_panel": true,
+    "enabled": true
+  },
+  "title_bar": {
+    "show_menus": false,
+    "show_user_menu": false,
+    "show_sign_in": false,
+    "show_onboarding_banner": false,
+    "show_branch_status_icon": true
+  },
+  "debugger": {
+    "button": false
+  },
+  "search": {
+    "button": false
+  },
+  "diagnostics": {
+    "button": true
+  },
+  "status_bar": {
+    "show_active_file": false,
+    "cursor_position_button": true,
+    "active_language_button": true
+  },
+  "lsp": {
+    "vtsls": {
+      "settings": {
+        "typescript": {
+          "updateImportsOnFileMove": {
+            "enabled": "always",
+          },
+        },
+        "javascript": {
+          "updateImportsOnFileMove": {
+            "enabled": "always",
+          },
+        },
+      },
+      "enable_lsp_tasks": true,
+    },
+  },
+  "agent": {
+    "button": false,
+    "enabled": false,
+    "dock": "left",
+    "play_sound_when_agent_done": "always",
+  },
+  "theme": {
+    "mode": "light",
+    "light": "Catppuccin Mocha",
+    "dark": "Catppuccin Mocha",
+  },
+  "ui_font_features": {
+    "calt": true,
+  },
+  "icon_theme": {
+    "mode": "light",
+    "light": "Catppuccin Mocha",
+    "dark": "Catppuccin Mocha"
+  },
+  "base_keymap": "VSCode",
+  "restore_on_startup": "last_session",
+  "show_whitespaces": "none",
+  "max_tabs": 5,
+  "ensure_final_newline_on_save": true,
+  "format_on_save": "on",
+  "relative_line_numbers": "enabled",
+  "hard_tabs": false,
+  "tab_size": 2,
+  "wrap_guides": [80, 120],
+  "soft_wrap": "editor_width",
+  "colorize_brackets": true,
+  "preferred_line_length": 120,
+  "extend_comment_on_newline": false,
+  "close_on_file_delete": true,
+  "on_last_window_closed": "quit_app",
+  "when_closing_with_no_tabs": "close_window",
+  "autosave": {
+    "after_delay": {
+      "milliseconds": 3000,
+    },
+  },
+  "tab_bar": {
+    "show": true,
+  },
+  "file_finder": {
+    "modal_max_width": "medium",
+  },
+  "indent_guides": {
+    "active_line_width": 2,
+    "enabled": true,
+    "coloring": "fixed",
+  },
+  "tabs": {
+    "file_icons": true,
+    "git_status": true,
+    "show_diagnostics": "all",
+  },
+  "project_panel": {
+    "hide_hidden": false,
+    "git_status_indicator": true,
+    "diagnostic_badges": false,
+    "bold_folder_labels": false,
+    "entry_spacing": "comfortable",
+    "hide_gitignore": false,
+    "button": true,
+    "dock": "right",
+    "git_status": true,
+    "show_diagnostics": "all",
+    "default_width": 328.0,
+  },
+  "git_panel": {
+    "button": false,
+    "dock": "right",
+  },
+  "outline_panel": {
+    "button": false,
+    "dock": "right",
+  },
+  "terminal": {
+    "button": false,
+    "dock": "right",
+  },
+  "collaboration_panel": {
+    "button": false,
+    "dock": "right",
+  },
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false,
+  },
+  "calls": {
+    "mute_on_join": true,
+    "share_on_join": true,
+  },
+}

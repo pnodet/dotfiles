@@ -1,0 +1,19 @@
+notARepository: "quit"
+promptToReturnFromSubprocess: true
+
+os:
+  editPreset: nvim
+
+git:
+  overrideGpg: true
+
+gui:
+  showRandomTip: true
+  nerdFontsVersion: 3
+
+customCommands:
+  - key: "c"
+    context: "files"
+    description: "Commit in terminal"
+    command: "git commit"
+    output: terminal
