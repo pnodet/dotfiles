@@ -42,6 +42,10 @@ zstyle ':z4h:ssh:*'                   enable 'no'
 # enabled hosts.
 zstyle ':z4h:ssh:*' send-extra-files '~/.nanorc' '~/.env.zsh'
 
+# Fail fast on typos. Defined before `z4h init`, this stops z4h from asking
+# Homebrew which formula provides the command (up to 3s).
+command_not_found_handler() { print -ru2 -- "zsh: command not found: $1"; return 127 }
+
 # Install or update core components (fzf, zsh-autosuggestions, etc.) and
 # initialize Zsh. After this point console I/O is unavailable until Zsh
 # is fully initialized. Everything that requires user interaction or can
