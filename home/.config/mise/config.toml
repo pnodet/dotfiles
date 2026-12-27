@@ -5,6 +5,7 @@ idiomatic_version_file_enable_tools = ["node", "pnpm"]
 root = "~/.dotfiles/home"
 
 [tools]
+bun = "1"
 node = "26.15.1"
 pnpm = "12"
 
@@ -30,8 +31,8 @@ NSAutomaticCapitalizationEnabled = false
 NSAutomaticDashSubstitutionEnabled = false
 NSAutomaticPeriodSubstitutionEnabled = true
 NSAutomaticQuoteSubstitutionEnabled = false
-InitialKeyRepeat = 15.0
-KeyRepeat = 2.0
+InitialKeyRepeat = 10
+KeyRepeat = 1
 "com.apple.trackpad.scaling" = 3.0
 "com.apple.mouse.scaling" = 1.5
 "com.apple.sound.beep.feedback" = 0
@@ -46,12 +47,14 @@ Clicking = true
 FlashDateSeparators = true
 
 [tasks.bootstrap]
-description = "Install everything in the Brewfile"
-run = "/opt/homebrew/bin/brew bundle --no-upgrade --file ~/.dotfiles/Brewfile"
+description = "Install LazyVim if nvim has no config, then everything in the Brewfile"
+run = [
+  "[ -e ~/.config/nvim ] || { git clone --depth 1 https://github.com/LazyVim/starter ~/.config/nvim && rm -rf ~/.config/nvim/.git; }",
+  "/opt/homebrew/bin/brew bundle --no-upgrade --file ~/.dotfiles/Brewfile",
+]
 
 [dotfiles]
 "~/.config/lazygit/config.yml" = {}
-"~/.config/nvim" = {}
 "~/.config/zed/keymap.json" = {}
 "~/.config/zed/settings.json" = {}
 "~/.gitattributes" = {}

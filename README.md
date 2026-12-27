@@ -4,6 +4,7 @@ macOS setup: Homebrew installs software, [mise](https://mise.jdx.dev) manages
 runtimes, dotfile symlinks and macOS settings.
 
 - `Brewfile`: formulae, casks, App Store apps
+- nvim: stock [LazyVim starter](https://www.lazyvim.org/installation), cloned by bootstrap
 - `home/`: config files, symlinked into `~`
 - `home/.config/mise/config.toml`: runtimes, symlink list, macOS settings
 
