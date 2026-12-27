@@ -141,5 +141,8 @@ esac
 # Blood
 export PATH="$HOME/.blood/bin:$PATH"
 
+# rustup (keg-only in brew)
+export PATH="/opt/homebrew/opt/rustup/bin:$PATH"
+
 # mise (keep last so its tools come first in PATH)
 eval "$(mise activate zsh)"

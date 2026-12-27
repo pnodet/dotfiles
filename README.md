@@ -23,7 +23,7 @@ mise bootstrap --dry-run
 mise bootstrap
 ```
 
-By hand: SSH keys, `~/.npmrc`, `.env` files, app sign-ins.
+By hand: `rustup default stable`, SSH keys, `~/.npmrc`, `.env` files, app sign-ins.
 
 ## Day to day
 
