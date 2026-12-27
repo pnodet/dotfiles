@@ -40,6 +40,7 @@
     algorithm = histogram
 
 [delta]
+    syntax-theme = Catppuccin Frappe
     line-numbers = true
     side-by-side = true
     features = side-by-side line-numbers decorations
