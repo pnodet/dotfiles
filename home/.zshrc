@@ -92,6 +92,14 @@ clone() {
 ghv() { gh repo view --web --branch "$(git branch --show-current)" }
 md2pdf() { pandoc "$1" -o "${1%.md}.pdf" --pdf-engine=typst --include-before-body="$HOME/.config/md2pdf/style.typ" "${@:2}"; }
 
+# doctor: list what differs from the dotfiles. Changes nothing.
+doctor() {
+  # mise calls these two missing when it did not install them itself, so look for the apps.
+  mise bootstrap status | grep -Ev '  (set|applied|installed)[[:space:]]*$|^Last applied|macos-app:(circleback|vitals)@'
+  ls -d /Applications/{Circleback,Vitals}.app >/dev/null
+  brew bundle check --verbose --no-upgrade --file ~/.dotfiles/Brewfile
+}
+
 # --- Tools
 [[ -s ~/.bun/_bun ]] && source ~/.bun/_bun
 eval "$(zoxide init zsh --cmd cd)"

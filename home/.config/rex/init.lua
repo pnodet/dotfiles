@@ -83,3 +83,7 @@ rex.action{
   end,
 }
 rex.bind("shift+cmd+l", "lazygit")
+
+-- Reopen nvim after Rex restarts, with its file if it had one under ~.
+rex.set("resume.trust.nvim", { command = { "nvim" }, detect = true })
+rex.set("resume.trust.nvim-file", { command = { "nvim", rex.match.under(HOME) }, detect = true })

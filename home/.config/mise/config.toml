@@ -151,6 +151,7 @@ run = "[ -e ~/.config/nvim ] || { git clone --depth 1 https://github.com/LazyVim
 # Sets only the keys in the source; Claude writes the rest of the file itself. Lists such
 # as hooks.SessionStart are replaced whole, so Rex's own hook is in there too.
 "~/.claude/settings.json/shared" = { source = "~/.dotfiles/home/.claude/settings.shared.json", merge = true, permissions = "600" }
+"~/.claude/statusline" = {}
 "~/.config/lazygit/config.yml" = {}
 "~/.config/md2pdf/style.typ" = {}
 "~/.config/rex/init.lua" = {}
