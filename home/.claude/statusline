@@ -1,6 +1,6 @@
 #!/bin/bash
 # Claude Code status line: folder, branch, PR, model, context and plan limits used.
-# Second line, from the row ponytail saves after each turn: working time, open callers, last test run.
+# Then, from the row ponytail saves after each turn: working time, open callers, last test run.
 input=$(cat)
 dir=$(jq -r '.workspace.current_dir // .cwd // ""' <<<"$input")
 branch=$(git -C "$dir" branch --show-current 2>/dev/null)
@@ -20,17 +20,16 @@ jq -r --arg home "$HOME" --arg branch "$branch" --arg row "$row" '
   def tests: if endswith("passed") then "✓ \(rtrimstr("passed"))tests" | color(32)
     elif endswith("failed") then "✗ \(.)" | color(31)
     elif . == "stale" then "no test since change" | color(2) else empty end;
-  ([ ((.workspace.current_dir // .cwd // "") | if startswith($home) then "~" + .[($home | length):] else . end | color(34)),
+  [ ((.workspace.current_dir // .cwd // "") | if startswith($home) then "~" + .[($home | length):] else . end | color(34)),
     (if $branch == "" then empty else $branch | color(32) end),
     (if .pr.number then "PR #\(.pr.number)" + (if .pr.review_state then " \(.pr.review_state | gsub("_"; " "))" else "" end) else empty end),
     (.model.display_name // empty),
     (.context_window.used_percentage | usage("context")),
     (.rate_limits.five_hour | limit("5h")),
-    (.rate_limits.seven_day | limit("week"))
-  ] | join(" · ")),
-  # agent_minutes, then callers_open and tests; the name before them can hold commas.
-  ($row | capture(",(?<minutes>[0-9.]+),[0-9]+,[0-9]+,[0-9]*,[0-9]+,[0-9]+,(?<callers>[0-9]+),(?<tests>[^,]*),")
-    | [ (.minutes | tonumber | elapsed | color(2)),
+    (.rate_limits.seven_day | limit("week")),
+    # agent_minutes, then callers_open and tests; the name before them can hold commas.
+    ($row | capture(",(?<minutes>[0-9.]+),[0-9]+,[0-9]+,[0-9]*,[0-9]+,[0-9]+,(?<callers>[0-9]+),(?<tests>[^,]*),")
+      | (.minutes | tonumber | elapsed | color(2)),
         (.callers | tonumber | if . > 0 then "⚠ \(.) caller\(if . == 1 then "" else "s" end) open" | color(33) else empty end),
-        (.tests | tests)
-      ] | join(" · "))' <<<"$input"
+        (.tests | tests))
+  ] | join(" · ")' <<<"$input"
