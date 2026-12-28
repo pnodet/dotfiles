@@ -71,6 +71,7 @@ run = [
 [dotfiles]
 "~/.config/lazygit/config.yml" = {}
 "~/.config/md2pdf/style.typ" = {}
+"~/.config/rex/init.lua" = {}
 "~/.config/zed/keymap.json" = {}
 "~/.config/zed/settings.json" = {}
 "~/.gitattributes" = {}
