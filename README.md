@@ -30,7 +30,8 @@ By hand: `rustup default stable`, SSH keys, `~/.npmrc`, `.env` files, app sign-i
 ```sh
 mise dot add ~/.some-config   # manage a new file
 mise dot status               # check the symlinks
-mise upgrade                  # update runtimes
+mise upgrade                  # update bun and pnpm
+mise use -g --pin node@latest # update node, which is pinned
 ```
 
 Never commit secrets: this repo is public.
