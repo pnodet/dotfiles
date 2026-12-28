@@ -12,7 +12,7 @@
     autocrlf = input
     trustctime = false
     untrackedCache = true
-    precomposeunicode = false
+    precomposeunicode = true
     whitespace = -trailing-space
     excludesFile = ~/.gitignore
     attributesFile = ~/.gitattributes
@@ -40,6 +40,10 @@
     submodule = log
     algorithm = histogram
 
+[diff "lockb"]
+    textconv = bun
+    binary = true
+
 [delta]
     syntax-theme = Catppuccin Frappe
     line-numbers = true
@@ -47,6 +51,7 @@
     whitespace-error-style = 22 reverse
 
 [fetch]
+    prune = true
     writeCommitGraph = true
     recurseSubmodules = on-demand
 
@@ -74,6 +79,9 @@
 [pack]
     windowMemory = 2g
 
+[checkout]
+	workers = 4
+
 [pull]
     rebase = true
 
@@ -81,6 +89,7 @@
     default = simple
     followTags = true
     autoSetupRemote = true
+    useForceIfIncludes = true
 
 [merge]
     log = true
@@ -110,6 +119,7 @@
 
 [gpg "ssh"]
     program = ssh-keygen
+    allowedSignersFile = ~/.ssh/allowed_signers
 
 [alias]
     a = add --all
@@ -133,7 +143,6 @@
     m = merge
     ma = merge --abort
     mc = merge --continue
-    ms = merge --skip
 
     rb = rebase
     rba = rebase --abort
@@ -150,7 +159,6 @@
     psff = push --force
 
     pl = pull --recurse-submodules
-    pld = pull --recurse-submodules --depth 1
 
     re = reset
     rh = reset HEAD
@@ -160,7 +168,7 @@
     s = status -s
     sb = status -s -b
 
-    ss = stash save
+    ss = stash push
     sa = stash apply
     sd = stash drop
     sc = stash clear
