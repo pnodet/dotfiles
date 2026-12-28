@@ -9,3 +9,15 @@
 - Run a command whose failure matters without a pipe, or after `set -o pipefail`: `cmd | tail` returns tail's exit status and hides the failure.
 - Chain dependent commands with `&&`: `set -e` has no effect in the Bash tool, so a script runs on after a failure.
 <!-- end claude-reflect -->
+
+## Session scope
+- One session covers one deliverable (a PR, a document, a bug). Follow-ups to that deliverable stay in the session.
+- When the deliverable is done and I ask for something unrelated, say so in one line before starting and suggest `/handoff <next task>`, then `/clear`. If I say continue, continue and don't raise it again.
+- Keep long-task state in the issue, spec or plan file, not only in the conversation: decisions made, what's done, what's next. Update it at each milestone.
+- Send searches or log reading that would produce a lot of output to a subagent, and bring back only the conclusion.
+
+## Commits and approvals
+- When a change I asked for is finished and its checks pass, commit it without asking. Stage only the files you changed for this task, never unrelated work already in the tree. If checks fail or could not run, say so and ask first.
+- On the default branch, create a branch before committing, unless the repo's own instructions or I say to commit there.
+- Ask before pushing to the default branch, merging, deploying, publishing, sending messages, deleting data or rewriting history. An earlier yes covers only the action it was given for.
+- Within a task I asked for, continue through reversible local steps without asking "should I go on?". Stop only for a decision that is mine to make. A question or a request for a plan is not a request to change files.
