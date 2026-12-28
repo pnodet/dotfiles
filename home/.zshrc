@@ -94,9 +94,7 @@ md2pdf() { pandoc "$1" -o "${1%.md}.pdf" --pdf-engine=typst --include-before-bod
 
 # doctor: list what differs from the dotfiles. Changes nothing.
 doctor() {
-  # mise calls these two missing when it did not install them itself, so look for the apps.
-  mise bootstrap status | grep -Ev '  (set|applied|installed)[[:space:]]*$|^Last applied|macos-app:(circleback|vitals)@'
-  ls -d /Applications/{Circleback,Vitals}.app >/dev/null
+  mise bootstrap status | grep -Ev '  (set|applied|installed)[[:space:]]*$|^Last applied'
   brew bundle check --verbose --no-upgrade --file ~/.dotfiles/Brewfile
 }
 

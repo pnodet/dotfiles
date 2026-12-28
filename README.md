@@ -34,8 +34,8 @@ file, then run `mise dot apply`. Claude keeps its other settings in its own file
    uncommitted files, stashes, ignored files such as `.env`). Push it, or add its
    path to `~/.config/reset-backup/paths`.
 2. Look through `~/Downloads` and local databases: neither is backed up unless listed.
-3. Push this repo, and check that the Vitals and Circleback URLs in the mise config
-   still download.
+3. Push this repo, and check that the Circleback URL in the mise config still
+   downloads.
 4. Quit your apps, open the encrypted `MacBackup.sparsebundle` on the external disk,
    then run `reset-backup` until it reports that every file matches. Files that a
    running app keeps writing to may still differ.

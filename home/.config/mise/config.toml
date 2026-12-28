@@ -125,19 +125,13 @@ run = "/System/Library/PrivateFrameworks/SystemAdministration.framework/Resource
 [bootstrap.settings.macos.login_items]
 apps = ["/Applications/AlDente.app", "/Applications/Klack.app", "/Applications/Vitals.app"]
 
-# Apps with no Homebrew cask. Both update themselves after the first install.
+# No Homebrew cask. Updates itself after the first install, which mise accepts.
+# mise refuses to replace a copy it did not install: delete that copy first.
 [bootstrap.packages."macos-app:circleback"]
 version = "3.0.59"
 url = "https://download.todesktop.com/2603165j5j84b/Circleback%20{{version}}%20-%20Build%20261222xzos2tlqt-arm64-mac.zip"
 sha256 = "3a4dd19ae54f65cc2e6224b889aa9dfcb729198ffe69d80d1cd826977a9c4674"
 artifact = "Circleback.app"
-os = "macos/arm64"
-
-[bootstrap.packages."macos-app:vitals"]
-version = "1.19.3"
-url = "https://statics.fore.studio/vitals/downloads/Vitals-{{version}}.dmg"
-sha256 = "93e7379066e7ae56e14e42f5b4e4033d5e88e01993ee2f0733e1e97458b08f22"
-artifact = "Vitals.app"
 os = "macos/arm64"
 
 [tasks.bootstrap]
