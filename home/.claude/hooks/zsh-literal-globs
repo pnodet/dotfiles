@@ -1,5 +1,11 @@
 #!/bin/bash
-# SessionStart: in Claude's shell only, a glob that matches nothing is passed
-# as written (as in bash) instead of aborting the command.
-[ -n "$CLAUDE_ENV_FILE" ] && echo '[ -z "$ZSH_VERSION" ] || setopt no_nomatch' >> "$CLAUDE_ENV_FILE"
+# SessionStart: options for Claude's shell only.
+# - A glob that matches nothing is passed as written (as in bash) instead of
+#   aborting the command.
+# - A pipeline fails when any part of it fails, so `test | tail` cannot hide a
+#   failed test.
+[ -n "$CLAUDE_ENV_FILE" ] && cat >> "$CLAUDE_ENV_FILE" <<'EOF'
+[ -z "$ZSH_VERSION" ] || setopt no_nomatch
+set -o pipefail
+EOF
 exit 0
