@@ -55,12 +55,14 @@ run = [
 
 [dotfiles]
 "~/.config/lazygit/config.yml" = {}
+"~/.config/md2pdf/style.typ" = {}
 "~/.config/zed/keymap.json" = {}
 "~/.config/zed/settings.json" = {}
 "~/.gitattributes" = {}
 "~/.gitconfig" = {}
 "~/.gitignore" = {}
 "~/.p10k.zsh" = {}
+"~/.ssh/allowed_signers" = {}
 "~/.zprofile" = {}
 "~/.zshenv" = {}
 "~/.zshrc" = {}
