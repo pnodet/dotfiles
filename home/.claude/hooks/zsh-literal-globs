@@ -1,0 +1,5 @@
+#!/bin/bash
+# SessionStart: in Claude's shell only, a glob that matches nothing is passed
+# as written (as in bash) instead of aborting the command.
+[ -n "$CLAUDE_ENV_FILE" ] && echo '[ -z "$ZSH_VERSION" ] || setopt no_nomatch' >> "$CLAUDE_ENV_FILE"
+exit 0

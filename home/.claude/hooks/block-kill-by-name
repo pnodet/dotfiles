@@ -1,0 +1,11 @@
+#!/bin/bash
+# PreToolUse (Bash, Monitor): refuses pkill and killall, which match by name
+# and have stopped other Claude sessions on this Mac.
+# ponytail: reads the command text only; a script file that calls pkill passes.
+command=$(jq -r '.tool_input.command // empty' 2>/dev/null) || exit 0
+start='(^|[;&|({`!]|-c +["'\'']|(^|[[:space:]])(sudo|exec|command|builtin|xargs|then|do|else|nohup|env|time)[[:space:]]([^;&|]*[[:space:]])?)'
+if grep -Eq "${start}[[:space:]]*([A-Za-z_][A-Za-z0-9_]*=[^[:space:]]*[[:space:]]+)*\\\\?(/usr/bin/)?(pkill|killall)([[:space:]]|\$)" <<<"$command"; then
+  echo 'Blocked: pkill and killall match by name and can stop other Claude sessions. Save the PID when you start the process (cmd & pid=$!) and run kill "$pid". For a process you did not start, find its PID with lsof -ti :PORT or ps, check what it is, then kill that one PID.' >&2
+  exit 2
+fi
+exit 0

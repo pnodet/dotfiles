@@ -134,6 +134,8 @@ run = [
 
 [dotfiles]
 "~/.claude/CLAUDE.md" = {}
+"~/.claude/hooks/block-kill-by-name" = {}
+"~/.claude/hooks/zsh-literal-globs" = {}
 "~/.config/lazygit/config.yml" = {}
 "~/.config/md2pdf/style.typ" = {}
 "~/.config/rex/init.lua" = {}

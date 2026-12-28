@@ -25,6 +25,20 @@ mise bootstrap
 
 By hand: `rustup default stable`, SSH keys, `~/.npmrc`, `.env` files, app sign-ins.
 
+Claude Code hooks: `~/.claude/settings.json` is not in this repo, so merge these
+into its `hooks`:
+
+```json
+{
+  "PreToolUse": [
+    { "matcher": "Bash|Monitor", "hooks": [{ "type": "command", "command": "~/.claude/hooks/block-kill-by-name", "timeout": 5 }] }
+  ],
+  "SessionStart": [
+    { "hooks": [{ "type": "command", "command": "~/.claude/hooks/zsh-literal-globs", "timeout": 5 }] }
+  ]
+}
+```
+
 ## Day to day
 
 ```sh
