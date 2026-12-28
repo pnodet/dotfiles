@@ -7,8 +7,11 @@ web_modules/
 .node_repl_history
 .yarn-integrity
 .env
-.env.test
-.env.production
+.env.*
+!.env.example
+!.env.*.example
+!.env.sample
+!.env.schema
 logs
 *.log
 npm-debug.log*

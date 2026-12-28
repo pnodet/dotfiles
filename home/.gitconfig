@@ -1,13 +1,13 @@
 [user]
     name = Paul Nodet
     email = 5941125+pnodet@users.noreply.github.com
-    username = pnodet
+    signingKey = /Users/pnodet/.ssh/id_rsa
 
 [github]
     user = pnodet
 
 [core]
-	editor = nvim
+    editor = nvim
     pager = delta
     autocrlf = input
     trustctime = false
@@ -19,6 +19,7 @@
 
 [commit]
     verbose = true
+    gpgSign = true
 
 [branch]
     sort = -committerdate
@@ -43,7 +44,6 @@
     syntax-theme = Catppuccin Frappe
     line-numbers = true
     side-by-side = true
-    features = side-by-side line-numbers decorations
     whitespace-error-style = 22 reverse
 
 [fetch]
@@ -73,7 +73,6 @@
 
 [pack]
     windowMemory = 2g
-    packSizeLimit = 1g
 
 [pull]
     rebase = true
@@ -85,8 +84,6 @@
 
 [merge]
     log = true
-    summary = true
-    verbosity = 1
     conflictstyle = zdiff3
 
 [rebase]
@@ -108,26 +105,11 @@
     gpgSign = true
     sort = version:refname
 
-[signing]
-    format = ssh
-
 [gpg]
     format = ssh
 
 [gpg "ssh"]
     program = ssh-keygen
-
-[user]
-    signingKey = /Users/pnodet/.ssh/id_rsa
-
-[commit]
-    gpgSign = true
-
-[tag]
-    gpgSign = true
-
-[lfs]
-    enabled = true
 
 [alias]
     a = add --all
