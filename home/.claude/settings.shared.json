@@ -12,6 +12,13 @@
     "command": "~/.claude/statusline",
     "refreshInterval": 5
   },
+  "pluginConfigs": {
+    "ponytail@ponytail": {
+      "options": {
+        "ledger": false
+      }
+    }
+  },
   "hooks": {
     "PreToolUse": [
       {

@@ -139,6 +139,8 @@ description = "Install LazyVim if nvim has no config"
 run = "[ -e ~/.config/nvim ] || { git clone --depth 1 https://github.com/LazyVim/starter ~/.config/nvim && rm -rf ~/.config/nvim/.git; }"
 
 [dotfiles]
+# "off" hides the band the ponytail plugin draws above the Claude Code prompt
+"~/.claude/.ponytail-band" = {}
 "~/.claude/CLAUDE.md" = {}
 "~/.claude/hooks/block-kill-by-name" = {}
 "~/.claude/hooks/zsh-literal-globs" = {}
