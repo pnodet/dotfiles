@@ -21,5 +21,6 @@
 - Commit on the current branch, including the default branch. Do not create a branch unless I or the repo's own instructions ask for one.
 - Create every new branch in its own new worktree (`git worktree add`), never by switching branches in the current checkout.
 - When several subagents work in parallel, give each one that edits files its own worktree (`isolation: "worktree"` on the Agent tool). Read-only subagents can share the current checkout.
+- Once a worktree's branch is merged (check the PR state too, since squash merges hide it from git), remove the worktree and its local branch without asking, if it has no uncommitted or untracked files, no commits missing from the merge, and no session or process using it. Use `git worktree remove` without `--force`. If any check fails, leave it and tell me why.
 - Ask before pushing to the default branch, merging, deploying, publishing, sending messages, deleting data or rewriting history. An earlier yes covers only the action it was given for.
 - Within a task I asked for, continue through reversible local steps without asking "should I go on?". Stop only for a decision that is mine to make. A question or a request for a plan is not a request to change files.
