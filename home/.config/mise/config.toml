@@ -133,6 +133,7 @@ run = [
 ]
 
 [dotfiles]
+"~/.claude/CLAUDE.md" = {}
 "~/.config/lazygit/config.yml" = {}
 "~/.config/md2pdf/style.typ" = {}
 "~/.config/rex/init.lua" = {}
