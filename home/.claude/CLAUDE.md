@@ -7,6 +7,8 @@
 - Wait for a background command through its task notification; when a shell loop must wait, wait on a PID, never on `pgrep -f` text that the loop's own command line contains.
 - Run a command whose failure matters without a pipe, or after `set -o pipefail`: `cmd | tail` returns tail's exit status and hides the failure.
 - Chain dependent commands with `&&`: `set -e` has no effect in the Bash tool, so a script runs on after a failure.
+- Start scans of external disks, many repos or many API calls in the background, and give each parallel job its own temp files.
+- Before deleting git repos or saying they are safely pushed, run `repo-audit <folder>`: it checks the remotes live, plus stashes, worktrees and ignored files.
 <!-- end claude-reflect -->
 
 ## Session scope

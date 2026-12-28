@@ -47,6 +47,21 @@ links out of commits and PRs, and start Claude's worktrees from the local commit
 "worktree": { "baseRef": "head" }
 ```
 
+## Before erasing a Mac
+
+1. `repo-audit`: lists what each repo under `~/git` would lose (unpushed branches,
+   uncommitted files, stashes, ignored files such as `.env`). Push it, or add its
+   path to `~/.config/reset-backup/paths`.
+2. Look through `~/Downloads` and local databases: neither is backed up unless listed.
+3. Push this repo, and check that the Vitals and Circleback URLs in the mise config
+   still download.
+4. Quit your apps, open the encrypted `MacBackup.sparsebundle` on the external disk,
+   then run `reset-backup` until it reports that every file matches. Files that a
+   running app keeps writing to may still differ.
+5. Eject the image and reopen it with the password as stored outside this Mac.
+6. From another device, check access to the Apple ID, GitHub, 2FA codes and wallet
+   recovery phrases.
+
 ## Day to day
 
 ```sh

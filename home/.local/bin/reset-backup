@@ -1,0 +1,51 @@
+#!/bin/bash
+# Copies what exists only on this Mac to a mounted backup, then compares every
+# file by checksum. Usage: reset-backup [destination]
+# The folder list is private, so it lives outside this public repo:
+# ~/.config/reset-backup/paths, one path per line, relative to ~.
+# .env files under ~/git are always included. Nothing is deleted from the backup.
+set -euo pipefail
+
+volume=/Volumes/MacBackup
+dest=${1:-$volume/home}
+list=$HOME/.config/reset-backup/paths
+rsync=/opt/homebrew/bin/rsync # macOS's own rsync lacks some of these options
+
+if [[ $dest == "$volume"/* ]] && [[ $(mount) != *" on $volume "* ]]; then
+  echo "$volume is not mounted: open MacBackup.sparsebundle first" >&2
+  exit 1
+fi
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+cd "$HOME"
+mkdir -p "$dest"
+
+missing=0
+while IFS= read -r path || [[ -n $path ]]; do
+  [[ -z $path || $path == \#* ]] && continue
+  if [[ -e $path ]]; then
+    printf '%s\0' "$path"
+  else
+    echo "not found, skipped: ~/$path" >&2
+    missing=1
+  fi
+done <"$list" >"$tmp/files"
+if [[ -d git ]]; then
+  find git -name node_modules -prune -o -type f -name '.env*' -print0 >>"$tmp/files"
+fi
+
+options=(-aHr --relative --from0 "--files-from=$tmp/files" --no-devices --no-specials
+  --exclude=node_modules --exclude=.next --exclude=.turbo --exclude=.DS_Store)
+
+echo "Copying to $dest"
+caffeinate -i "$rsync" "${options[@]}" ./ "$dest/"
+
+echo "Comparing"
+caffeinate -i "$rsync" "${options[@]}" -nci ./ "$dest/" >"$tmp/compare"
+if grep -E '^[<>c]' "$tmp/compare"; then
+  echo "The files above differ. Files that open apps are writing to are expected here; anything else is not."
+  exit 1
+fi
+[[ $missing == 0 ]] || exit 1
+echo "Every file matches."

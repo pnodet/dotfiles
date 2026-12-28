@@ -1,0 +1,160 @@
+#!/usr/bin/env bun
+// Lists what would be lost if the git repos under a folder were deleted.
+// Usage: repo-audit [folder]   (default: ~/git). Reads only.
+// Asks each remote directly: local remote-tracking refs can be months old.
+import { existsSync, lstatSync, readFileSync, readdirSync } from "node:fs";
+import { homedir } from "node:os";
+import { basename, join, relative, resolve } from "node:path";
+
+const root = resolve(process.argv[2] ?? join(homedir(), "git"));
+const MAX_DEPTH = 5;
+const GENERATED =
+  /(^|\/)(node_modules|\.next|\.turbo|\.expo|\.cache|\.swc|\.terraform|\.venv|venv|__pycache__|dist|build|out|target|coverage|\.DS_Store)(\/|$)|next-env\.d\.ts$|\.tsbuildinfo$|\.log$/;
+
+const run = async (cmd: string[]) => {
+  const child = Bun.spawn(cmd, {
+    stdin: "ignore",
+    stdout: "pipe",
+    stderr: "pipe",
+    env: {
+      ...process.env,
+      GIT_OPTIONAL_LOCKS: "0",
+      GIT_TERMINAL_PROMPT: "0",
+      GIT_SSH_COMMAND: "ssh -o BatchMode=yes -o ConnectTimeout=15",
+    },
+  });
+  const [out, err, code] = await Promise.all([
+    new Response(child.stdout).text(),
+    new Response(child.stderr).text(),
+    child.exited,
+  ]);
+  return { ok: code === 0, out, err };
+};
+const lines = (text: string) => text.split("\n").filter(Boolean);
+
+const repos: string[] = [];
+const loose: string[] = [];
+
+/** Collects repos; returns whether `dir` holds any. */
+const walk = (dir: string, depth: number): boolean => {
+  const git = join(dir, ".git");
+  let found = false;
+  if (existsSync(git)) {
+    // A .git file is a worktree or submodule. A worktree is reported with its
+    // main repo, unless that repo is missing or outside this folder.
+    const target = lstatSync(git).isDirectory()
+      ? ""
+      : resolve(dir, readFileSync(git, "utf8").replace(/^gitdir: /, "").trim());
+    const listed = target.includes("/.git/worktrees/") && target.startsWith(`${root}/`) && existsSync(target);
+    if (!listed) repos.push(dir);
+    found = true;
+  }
+  if (depth === 0) return found;
+  const entries = readdirSync(dir, { withFileTypes: true });
+  const children = entries.filter(
+    (e) => e.isDirectory() && e.name !== ".git" && !GENERATED.test(e.name),
+  );
+  const without = children.filter((e) => !walk(join(dir, e.name), depth - 1));
+  const nested = without.length < children.length;
+  if (!found && (nested || dir === root)) {
+    const files = entries.filter((e) => !e.isDirectory() && e.name !== ".DS_Store");
+    loose.push(...[...without, ...files].map((e) => join(dir, e.name)));
+  }
+  return found || nested;
+};
+
+type Presence = "yes" | "no" | "unknown";
+
+const onRemote = async (repo: string, sha: string, live: Map<string, string[]>): Promise<Presence> => {
+  let answer: Presence = "no";
+  for (const [url, heads] of live) {
+    if (heads.includes(sha)) return "yes";
+    for (const head of heads) {
+      if ((await run(["git", "-C", repo, "merge-base", "--is-ancestor", sha, head])).ok) return "yes";
+    }
+    const slug = url.match(/github\.com[:/](.+?)(?:\.git)?\/?$/)?.[1];
+    if (!slug) {
+      answer = "unknown";
+      continue;
+    }
+    const api = await run(["gh", "api", `repos/${slug}/commits/${sha}`, "--silent"]);
+    if (api.ok) return "yes";
+    if (!/HTTP 4(04|22)/.test(api.err)) answer = "unknown";
+  }
+  return answer;
+};
+
+const audit = async (repo: string): Promise<string[]> => {
+  const git = (...args: string[]) => run(["git", "-C", repo, ...args]);
+  const problems: string[] = [];
+  if (!(await git("rev-parse", "--git-dir")).ok) return ["git cannot read this repo"];
+
+  const live = new Map<string, string[]>();
+  let unreachable = false;
+  const remotes = lines((await git("remote")).out);
+  if (remotes.length === 0) problems.push("no remote");
+  for (const remote of remotes) {
+    const url = (await git("remote", "get-url", remote)).out.trim();
+    const refs = await git("ls-remote", "--heads", remote);
+    if (refs.ok) live.set(url, lines(refs.out).map((l) => l.slice(0, 40)));
+    else {
+      unreachable = true;
+      problems.push(`remote unreachable or gone: ${url}`);
+    }
+  }
+
+  const tips = new Map<string, string>();
+  for (const line of lines((await git("for-each-ref", "--format=%(objectname) %(refname:short)", "refs/heads")).out)) {
+    tips.set(line.slice(41), line.slice(0, 40));
+  }
+  const worktrees = (await git("worktree", "list", "--porcelain")).out.split("\n\n").filter(Boolean);
+  for (const block of worktrees) {
+    const path = block.match(/^worktree (.+)$/m)?.[1] ?? repo;
+    const head = block.match(/^HEAD ([0-9a-f]{40})$/m)?.[1];
+    if (/^detached$/m.test(block) && head) tips.set(`detached HEAD in ${basename(path)}`, head);
+    if (!existsSync(path)) continue;
+
+    const status = await run(["git", "-c", "core.fileMode=false", "-C", path, "status", "--porcelain", "--ignored", "-z"]);
+    if (!status.ok) {
+      problems.push(`cannot read ${path}`);
+      continue;
+    }
+    const entries = status.out.split("\0").filter((e) => /^[ MADRCUT?!]{2} /.test(e));
+    const where = path === repo ? "" : ` in worktree ${path}`;
+    const changed = entries.filter((e) => !e.startsWith("!!")).length;
+    if (changed > 0) problems.push(`${changed} uncommitted${where}`);
+    const ignored = entries.filter((e) => e.startsWith("!!")).map((e) => e.slice(3)).filter((f) => !GENERATED.test(f));
+    if (ignored.length > 0) problems.push(`ignored by git${where}: ${ignored.slice(0, 8).join(", ")}${ignored.length > 8 ? ` and ${ignored.length - 8} more` : ""}`);
+  }
+
+  if (live.size > 0 || !unreachable) {
+    for (const [name, sha] of tips) {
+      if (live.size === 0) continue;
+      const presence = await onRemote(repo, sha, live);
+      if (presence === "no") problems.push(`not pushed: ${name}`);
+      if (presence === "unknown") problems.push(`could not check: ${name}`);
+    }
+  }
+  const stashes = lines((await git("stash", "list")).out).length;
+  if (stashes > 0) problems.push(`${stashes} stashed`);
+  return problems;
+};
+
+walk(root, MAX_DEPTH);
+const results: [string, string[]][] = [];
+const queue = [...repos];
+await Promise.all(
+  Array.from({ length: 8 }, async () => {
+    for (let repo = queue.shift(); repo; repo = queue.shift()) results.push([repo, await audit(repo)]);
+  }),
+);
+results.sort(([a], [b]) => a.localeCompare(b));
+
+const label = (path: string) => relative(root, path) || ".";
+const safe = results.filter(([, problems]) => problems.length === 0);
+for (const [repo, problems] of results) {
+  if (problems.length > 0) console.log(`${label(repo)}\n${problems.map((p) => `  - ${p}`).join("\n")}`);
+}
+for (const dir of loose.sort()) console.log(`${label(dir)}\n  - not in a git repo`);
+console.log(`\n${safe.length} of ${results.length} repos can be deleted safely${safe.length > 0 ? `: ${safe.map(([r]) => label(r)).join(", ")}` : ""}`);
+process.exit(safe.length === results.length && loose.length === 0 ? 0 : 1);
