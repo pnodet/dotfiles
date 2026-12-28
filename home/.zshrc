@@ -22,6 +22,8 @@ command_not_found_handler() { print -ru2 -- "zsh: command not found: $1"; return
 z4h init || return
 
 # --- Environment
+export LANG=en_US.UTF-8
+export EDITOR=nvim VISUAL=nvim
 export GPG_TTY=$TTY
 export XDG_CONFIG_HOME=~/.config
 export BUN_INSTALL=~/.bun
@@ -44,7 +46,6 @@ z4h bindkey z4h-cd-down    Shift+Down   # child directory
 # Ctrl+X Ctrl+E: edit the current command in nvim.
 autoload -Uz edit-command-line
 zle -N edit-command-line
-zstyle ':zle:edit-command-line' editor nvim
 bindkey '^X^E' edit-command-line
 
 # Ctrl+Z: back into the suspended program; with text typed, set it aside first.
@@ -70,8 +71,8 @@ alias :z='zed .'
 alias oo='open .'
 alias reload='exec zsh'
 
-alias ls="${aliases[ls]:-ls} -A"
-alias ll='ls -lh'
+alias ls='eza -a --group-directories-first'
+alias ll='ls -l --git'
 alias tree='tree -a -I .git'
 alias ..='cd ..'
 alias ...='cd ../..'
@@ -81,15 +82,18 @@ alias \$=''  # lets you paste commands that start with "$ "
 
 # --- Functions
 mcd() { mkdir -p -- "$1" && cd -- "$1" }
-# clone <url> [dir]: clone a repo, then enter it.
+# clone <url> [dir] [git options]: clone a repo, then enter it.
 clone() {
-  local url=${1%/}
-  git clone --recursive "$@" && cd -- "${2:-${${url##*[/:]}%.git}}"
+  local url=${1%/} dir
+  dir=${${url##*[/:]}%.git}
+  [[ -n $2 && $2 != -* ]] && dir=$2
+  git clone --recursive "$@" && cd -- "$dir"
 }
 ghv() { gh repo view --web --branch "$(git branch --show-current)" }
 md2pdf() { pandoc "$1" -o "${1%.md}.pdf" --pdf-engine=typst --include-before-body="$HOME/.config/md2pdf/style.typ" "${@:2}"; }
 
 # --- Tools
 [[ -s ~/.bun/_bun ]] && source ~/.bun/_bun
-eval "$(zoxide init zsh)"
+eval "$(zoxide init zsh --cmd cd)"
+alias z=cd
 eval "$(mise activate zsh)"  # keep last so its tools come first in PATH
