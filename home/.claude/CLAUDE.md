@@ -18,6 +18,6 @@
 
 ## Commits and approvals
 - When a change I asked for is finished and its checks pass, commit it without asking. Stage only the files you changed for this task, never unrelated work already in the tree. If checks fail or could not run, say so and ask first.
-- On the default branch, create a branch before committing, unless the repo's own instructions or I say to commit there.
+- Commit on the current branch, including the default branch. Do not create a branch unless I or the repo's own instructions ask for one.
 - Ask before pushing to the default branch, merging, deploying, publishing, sending messages, deleting data or rewriting history. An earlier yes covers only the action it was given for.
 - Within a task I asked for, continue through reversible local steps without asking "should I go on?". Stop only for a decision that is mine to make. A question or a request for a plan is not a request to change files.
