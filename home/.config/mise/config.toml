@@ -16,6 +16,7 @@ orientation = "left"
 tilesize = 45.0
 largesize = 69.0
 magnification = true
+minimize-to-application = true
 wvous-tr-corner = 11
 wvous-br-corner = 2
 
@@ -45,6 +46,69 @@ Clicking = true
 
 [bootstrap.settings.macos.defaults."com.apple.menuextra.clock"]
 FlashDateSeparators = true
+ShowDate = 2
+ShowDayOfWeek = false
+
+[bootstrap.settings.macos.defaults."com.apple.WindowManager"]
+EnableTiledWindowMargins = false
+
+# No .DS_Store files on network and USB drives
+[bootstrap.settings.macos.defaults."com.apple.desktopservices"]
+DSDontWriteNetworkStores = true
+DSDontWriteUSBStores = true
+
+# Tinycast. Quit it before applying, or it may overwrite these.
+[bootstrap.settings.macos.defaults."com.abueammar.tinycast"]
+appearance = "system"
+showInMenuBar = false
+calendarEnabled = true
+calendarMenuBarDisplay = 0
+fileSearchEnabled = true
+hiddenLauncherKinds = ["systemAction", "systemSettings"]
+boundAppBundleIDs = ["com.apple.Safari", "com.hnc.Discord", "com.mitchellh.ghostty"]
+# cmd+space
+"hotkey.togglePalette" = '{"combo":{"_0":{"carbonKeyCode":49,"carbonModifiers":256}}}'
+# shift+cmd+s
+"hotkey.app.com.apple.Safari" = '{"combo":{"_0":{"carbonKeyCode":1,"carbonModifiers":768}}}'
+# shift+cmd+d
+"hotkey.app.com.hnc.Discord" = '{"combo":{"_0":{"carbonKeyCode":2,"carbonModifiers":768}}}'
+# shift+cmd+a (key code 0: A on QWERTY)
+"hotkey.app.com.mitchellh.ghostty" = '{"combo":{"_0":{"carbonKeyCode":0,"carbonModifiers":768}}}'
+# option+cmd+space
+"hotkey.command:search-emoji" = '{"combo":{"_0":{"carbonKeyCode":49,"carbonModifiers":2304}}}'
+
+# Keyboard shortcuts from System Settings. mise replaces the whole list, so after
+# changing one there, update it here too. New values need a logout to take effect.
+[bootstrap.settings.macos.defaults."com.apple.symbolichotkeys".AppleSymbolicHotKeys]
+# 15-26: accessibility zoom, invert colors and contrast
+15 = { enabled = false }
+16 = { enabled = false }
+17 = { enabled = false }
+18 = { enabled = false }
+19 = { enabled = false }
+20 = { enabled = false }
+21 = { enabled = false }
+22 = { enabled = false }
+23 = { enabled = false }
+24 = { enabled = false }
+25 = { enabled = false }
+26 = { enabled = false }
+# next window in the same app: cmd + key left of 1
+27 = { enabled = true, value = { parameters = [65535, 10, 1048576], type = "standard" } }
+# 60-61: switch input source
+60 = { enabled = false, value = { parameters = [32, 49, 262144], type = "standard" } }
+61 = { enabled = false, value = { parameters = [32, 49, 786432], type = "standard" } }
+# 64-65: Spotlight
+64 = { enabled = false, value = { parameters = [32, 49, 1048576], type = "standard" } }
+65 = { enabled = false, value = { parameters = [32, 49, 1572864], type = "standard" } }
+# 79-82: move between spaces
+79 = { enabled = true }
+80 = { enabled = true }
+81 = { enabled = true }
+82 = { enabled = true }
+# dictation
+164 = { enabled = false, value = { parameters = [65535, 65535, 0], type = "standard" } }
+176 = { enabled = false, value = { type = "SAE1.0" } }
 
 # Apps with no Homebrew cask. Both update themselves after the first install.
 [bootstrap.packages."macos-app:circleback"]
