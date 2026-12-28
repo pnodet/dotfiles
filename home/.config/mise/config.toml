@@ -65,7 +65,7 @@ calendarEnabled = true
 calendarMenuBarDisplay = 0
 fileSearchEnabled = true
 hiddenLauncherKinds = ["systemAction", "systemSettings"]
-boundAppBundleIDs = ["com.apple.Safari", "com.hnc.Discord", "com.mitchellh.ghostty"]
+boundAppBundleIDs = ["com.apple.Safari", "com.hnc.Discord", "com.superlogical.rex"]
 # cmd+space
 "hotkey.togglePalette" = '{"combo":{"_0":{"carbonKeyCode":49,"carbonModifiers":256}}}'
 # shift+cmd+s
@@ -73,7 +73,7 @@ boundAppBundleIDs = ["com.apple.Safari", "com.hnc.Discord", "com.mitchellh.ghost
 # shift+cmd+d
 "hotkey.app.com.hnc.Discord" = '{"combo":{"_0":{"carbonKeyCode":2,"carbonModifiers":768}}}'
 # shift+cmd+a (key code 0: A on QWERTY)
-"hotkey.app.com.mitchellh.ghostty" = '{"combo":{"_0":{"carbonKeyCode":0,"carbonModifiers":768}}}'
+"hotkey.app.com.superlogical.rex" = '{"combo":{"_0":{"carbonKeyCode":0,"carbonModifiers":768}}}'
 # option+cmd+space
 "hotkey.command:search-emoji" = '{"combo":{"_0":{"carbonKeyCode":49,"carbonModifiers":2304}}}'
 
