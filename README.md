@@ -16,12 +16,11 @@ Sign in to the App Store first, then:
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 eval "$(/opt/homebrew/bin/brew shellenv)"
 brew install mise
-git clone https://github.com/pnodet/dotfiles.git ~/.dotfiles
-mkdir -p ~/.config/mise
-ln -s ~/.dotfiles/home/.config/mise/config.toml ~/.config/mise/config.toml
-mise bootstrap --dry-run
-mise bootstrap
+mise bootstrap --from https://github.com/pnodet/dotfiles.git --from-dir ~/.dotfiles --config-dir home/.config/mise
 ```
+
+The last command clones this repo, links `~/.config/mise` to it, then applies everything.
+If it stops partway, fix the cause and run `mise bootstrap`.
 
 By hand: `rustup default stable`, SSH keys, `~/.npmrc`, `.env` files, app sign-ins.
 
