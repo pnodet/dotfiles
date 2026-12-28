@@ -12,6 +12,7 @@ web_modules/
 !.env.*.example
 !.env.sample
 !.env.schema
+mise.local.toml
 logs
 *.log
 npm-debug.log*
