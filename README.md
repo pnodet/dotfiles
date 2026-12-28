@@ -39,11 +39,12 @@ into its `hooks`:
 }
 ```
 
-Also set this at its top level, which keeps Claude's attribution lines out of
-commits and PRs:
+Also set these at its top level. They keep Claude's attribution lines and session
+links out of commits and PRs, and start Claude's worktrees from the local commit:
 
 ```json
-"attribution": { "commit": "", "pr": "" }
+"attribution": { "commit": "", "pr": "", "sessionUrl": false },
+"worktree": { "baseRef": "head" }
 ```
 
 ## Day to day
