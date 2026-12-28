@@ -1,6 +1,5 @@
 <!-- claude-reflect: learned rules (saved from the band; edit freely) -->
 ## Learned rules
-- Never add Claude or AI attribution lines, such as Co-Authored-By trailers or a "Generated with" footer, to commit messages or PR bodies.
 - Prefer Biome for linting and formatting, bun for scripts and tests, and pnpm with catalogs for dependencies.
 - When giving the user a message to copy, do not put '>' before its lines; present it in a plain text code block.
 - When drafting emails, keep web links but never show raw redirect URLs as visible text; use clean link anchor text instead.

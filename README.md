@@ -39,6 +39,13 @@ into its `hooks`:
 }
 ```
 
+Also set this at its top level, which keeps Claude's attribution lines out of
+commits and PRs:
+
+```json
+"attribution": { "commit": "", "pr": "" }
+```
+
 ## Day to day
 
 ```sh
