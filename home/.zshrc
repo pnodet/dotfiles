@@ -62,7 +62,8 @@ z4h bindkey fg-or-stash Ctrl+Z
 # --- Aliases
 alias g='git'
 alias gps='git ps'
-alias cr='claude --resume'
+alias cl='claude --permission-mode bypassPermissions'
+alias cr='claude --permission-mode bypassPermissions --resume'
 alias inf='infisical run --env=dev --'
 alias vi='nvim'
 alias :z='zed .'
@@ -79,6 +80,7 @@ alias cd..='cd ..'
 alias \$=''  # lets you paste commands that start with "$ "
 
 # --- Functions
+mcd() { mkdir -p -- "$1" && cd -- "$1" }
 # clone <url> [dir]: clone a repo, then enter it.
 clone() {
   local url=${1%/}
