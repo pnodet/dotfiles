@@ -9,7 +9,8 @@
   },
   "statusLine": {
     "type": "command",
-    "command": "~/.claude/statusline"
+    "command": "~/.claude/statusline",
+    "refreshInterval": 5
   },
   "hooks": {
     "PreToolUse": [
