@@ -24,27 +24,9 @@ If it stops partway, fix the cause and run `mise bootstrap`.
 
 By hand: `rustup default stable`, SSH keys, `~/.npmrc`, `.env` files, app sign-ins.
 
-Claude Code hooks: `~/.claude/settings.json` is not in this repo, so merge these
-into its `hooks`:
-
-```json
-{
-  "PreToolUse": [
-    { "matcher": "Bash|Monitor", "hooks": [{ "type": "command", "command": "~/.claude/hooks/block-kill-by-name", "timeout": 5 }] }
-  ],
-  "SessionStart": [
-    { "hooks": [{ "type": "command", "command": "~/.claude/hooks/zsh-literal-globs", "timeout": 5 }] }
-  ]
-}
-```
-
-Also set these at its top level. They keep Claude's attribution lines and session
-links out of commits and PRs, and start Claude's worktrees from the local commit:
-
-```json
-"attribution": { "commit": "", "pr": "", "sessionUrl": false },
-"worktree": { "baseRef": "head" }
-```
+Claude Code: mise merges `home/.claude/settings.shared.json` into
+`~/.claude/settings.json`. Change hooks, attribution or worktree settings in the shared
+file, then run `mise dot apply`. Claude keeps its other settings in its own file.
 
 ## Before erasing a Mac
 

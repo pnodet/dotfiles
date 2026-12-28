@@ -77,38 +77,40 @@ boundAppBundleIDs = ["com.apple.Safari", "com.hnc.Discord", "com.superlogical.re
 # option+cmd+space
 "hotkey.command:search-emoji" = '{"combo":{"_0":{"carbonKeyCode":49,"carbonModifiers":2304}}}'
 
-# Keyboard shortcuts from System Settings. mise replaces the whole list, so after
-# changing one there, update it here too. New values need a logout to take effect.
-[bootstrap.settings.macos.defaults."com.apple.symbolichotkeys".AppleSymbolicHotKeys]
-# 15-26: accessibility zoom, invert colors and contrast
-15 = { enabled = false }
-16 = { enabled = false }
-17 = { enabled = false }
-18 = { enabled = false }
-19 = { enabled = false }
-20 = { enabled = false }
-21 = { enabled = false }
-22 = { enabled = false }
-23 = { enabled = false }
-24 = { enabled = false }
-25 = { enabled = false }
-26 = { enabled = false }
-# next window in the same app: cmd + key left of 1
-27 = { enabled = true, value = { parameters = [65535, 10, 1048576], type = "standard" } }
-# 60-61: switch input source
-60 = { enabled = false, value = { parameters = [32, 49, 262144], type = "standard" } }
-61 = { enabled = false, value = { parameters = [32, 49, 786432], type = "standard" } }
-# 64-65: Spotlight
-64 = { enabled = false, value = { parameters = [32, 49, 1048576], type = "standard" } }
-65 = { enabled = false, value = { parameters = [32, 49, 1572864], type = "standard" } }
-# 79-82: move between spaces
-79 = { enabled = true }
-80 = { enabled = true }
-81 = { enabled = true }
-82 = { enabled = true }
-# dictation
-164 = { enabled = false, value = { parameters = [65535, 65535, 0], type = "standard" } }
-176 = { enabled = false, value = { type = "SAE1.0" } }
+# Keyboard shortcuts from System Settings, one entry each: shortcuts not listed here
+# keep whatever System Settings says. New values need a logout to take effect.
+[bootstrap.settings.macos]
+defaults_entries = [
+  # 15-26: accessibility zoom, invert colors and contrast
+  { domain = "com.apple.symbolichotkeys", key = "AppleSymbolicHotKeys", path = ["15", "enabled"], value = false },
+  { domain = "com.apple.symbolichotkeys", key = "AppleSymbolicHotKeys", path = ["16", "enabled"], value = false },
+  { domain = "com.apple.symbolichotkeys", key = "AppleSymbolicHotKeys", path = ["17", "enabled"], value = false },
+  { domain = "com.apple.symbolichotkeys", key = "AppleSymbolicHotKeys", path = ["18", "enabled"], value = false },
+  { domain = "com.apple.symbolichotkeys", key = "AppleSymbolicHotKeys", path = ["19", "enabled"], value = false },
+  { domain = "com.apple.symbolichotkeys", key = "AppleSymbolicHotKeys", path = ["20", "enabled"], value = false },
+  { domain = "com.apple.symbolichotkeys", key = "AppleSymbolicHotKeys", path = ["21", "enabled"], value = false },
+  { domain = "com.apple.symbolichotkeys", key = "AppleSymbolicHotKeys", path = ["22", "enabled"], value = false },
+  { domain = "com.apple.symbolichotkeys", key = "AppleSymbolicHotKeys", path = ["23", "enabled"], value = false },
+  { domain = "com.apple.symbolichotkeys", key = "AppleSymbolicHotKeys", path = ["24", "enabled"], value = false },
+  { domain = "com.apple.symbolichotkeys", key = "AppleSymbolicHotKeys", path = ["25", "enabled"], value = false },
+  { domain = "com.apple.symbolichotkeys", key = "AppleSymbolicHotKeys", path = ["26", "enabled"], value = false },
+  # next window in the same app: cmd + key left of 1
+  { domain = "com.apple.symbolichotkeys", key = "AppleSymbolicHotKeys", path = ["27"], value = { enabled = true, value = { parameters = [65535, 10, 1048576], type = "standard" } } },
+  # 60-61: switch input source
+  { domain = "com.apple.symbolichotkeys", key = "AppleSymbolicHotKeys", path = ["60", "enabled"], value = false },
+  { domain = "com.apple.symbolichotkeys", key = "AppleSymbolicHotKeys", path = ["61", "enabled"], value = false },
+  # 64-65: Spotlight
+  { domain = "com.apple.symbolichotkeys", key = "AppleSymbolicHotKeys", path = ["64", "enabled"], value = false },
+  { domain = "com.apple.symbolichotkeys", key = "AppleSymbolicHotKeys", path = ["65", "enabled"], value = false },
+  # 79-82: move between spaces
+  { domain = "com.apple.symbolichotkeys", key = "AppleSymbolicHotKeys", path = ["79", "enabled"], value = true },
+  { domain = "com.apple.symbolichotkeys", key = "AppleSymbolicHotKeys", path = ["80", "enabled"], value = true },
+  { domain = "com.apple.symbolichotkeys", key = "AppleSymbolicHotKeys", path = ["81", "enabled"], value = true },
+  { domain = "com.apple.symbolichotkeys", key = "AppleSymbolicHotKeys", path = ["82", "enabled"], value = true },
+  # dictation
+  { domain = "com.apple.symbolichotkeys", key = "AppleSymbolicHotKeys", path = ["164", "enabled"], value = false },
+  { domain = "com.apple.symbolichotkeys", key = "AppleSymbolicHotKeys", path = ["176", "enabled"], value = false },
+]
 
 # Apps with no Homebrew cask. Both update themselves after the first install.
 [bootstrap.packages."macos-app:circleback"]
@@ -136,6 +138,9 @@ run = [
 "~/.claude/CLAUDE.md" = {}
 "~/.claude/hooks/block-kill-by-name" = {}
 "~/.claude/hooks/zsh-literal-globs" = {}
+# Sets only the keys in the source; Claude writes the rest of the file itself. Lists such
+# as hooks.SessionStart are replaced whole, so Rex's own hook is in there too.
+"~/.claude/settings.json/shared" = { source = "~/.dotfiles/home/.claude/settings.shared.json", merge = true, permissions = "600" }
 "~/.config/lazygit/config.yml" = {}
 "~/.config/md2pdf/style.typ" = {}
 "~/.config/rex/init.lua" = {}
