@@ -78,7 +78,7 @@ boundAppBundleIDs = ["com.apple.Safari", "com.hnc.Discord", "com.superlogical.re
 "hotkey.command:search-emoji" = '{"combo":{"_0":{"carbonKeyCode":49,"carbonModifiers":2304}}}'
 
 # Keyboard shortcuts from System Settings, one entry each: shortcuts not listed here
-# keep whatever System Settings says. New values need a logout to take effect.
+# keep whatever System Settings says. The post-defaults hook loads them without a logout.
 [bootstrap.settings.macos]
 defaults_entries = [
   # 15-26: accessibility zoom, invert colors and contrast
@@ -112,6 +112,19 @@ defaults_entries = [
   { domain = "com.apple.symbolichotkeys", key = "AppleSymbolicHotKeys", path = ["176", "enabled"], value = false },
 ]
 
+# Before the macOS settings: mise can fail to add a login item whose app is missing
+[bootstrap.hooks.pre-defaults]
+description = "Install everything in the Brewfile"
+run = "/opt/homebrew/bin/brew bundle --no-upgrade --file ~/.dotfiles/Brewfile"
+
+[bootstrap.hooks.post-defaults]
+description = "Load the keyboard shortcuts"
+run = "/System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u"
+
+# Added to the apps that open at login; the others are left alone
+[bootstrap.settings.macos.login_items]
+apps = ["/Applications/AlDente.app", "/Applications/Klack.app", "/Applications/Vitals.app"]
+
 # Apps with no Homebrew cask. Both update themselves after the first install.
 [bootstrap.packages."macos-app:circleback"]
 version = "3.0.59"
@@ -128,11 +141,8 @@ artifact = "Vitals.app"
 os = "macos/arm64"
 
 [tasks.bootstrap]
-description = "Install LazyVim if nvim has no config, then everything in the Brewfile"
-run = [
-  "[ -e ~/.config/nvim ] || { git clone --depth 1 https://github.com/LazyVim/starter ~/.config/nvim && rm -rf ~/.config/nvim/.git; }",
-  "/opt/homebrew/bin/brew bundle --no-upgrade --file ~/.dotfiles/Brewfile",
-]
+description = "Install LazyVim if nvim has no config"
+run = "[ -e ~/.config/nvim ] || { git clone --depth 1 https://github.com/LazyVim/starter ~/.config/nvim && rm -rf ~/.config/nvim/.git; }"
 
 [dotfiles]
 "~/.claude/CLAUDE.md" = {}
