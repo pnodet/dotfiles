@@ -4,11 +4,32 @@
 - When giving the user a message to copy, do not put '>' before its lines; present it in a plain text code block.
 - When drafting emails, keep web links but never show raw redirect URLs as visible text; use clean link anchor text instead.
 - Run every client email through the humanizer skill (embedded mode) before creating the Gmail draft.
-- Wait for a background command through its task notification; when a shell loop must wait, wait on a PID, never on `pgrep -f` text that the loop's own command line contains.
 - Chain dependent commands with `&&`: `set -e` has no effect in the Bash tool, so a script runs on after a failure.
 - Start scans of external disks, many repos or many API calls in the background, and give each parallel job its own temp files.
 - Before deleting git repos or saying they are safely pushed, run `repo-audit <folder>`: it checks the remotes live, plus stashes, worktrees and ignored files.
 <!-- end claude-reflect -->
+
+## Speed
+Checks
+- While working, run only the tests for the files you changed, by path. Use the package filter for typecheck and lint.
+- Run the full suite, typecheck, lint and build once, at the end. Run them again only if files changed since.
+- Save check output to a log, then read the log: `cmd > "$LOG" 2>&1; rc=$?; tail -40 "$LOG"; exit $rc`. Never rerun a check just to see other lines of its output.
+
+Waiting
+- Run anything likely to take over 60 s with `run_in_background`. Do other useful work, or end the turn and let the notification resume you.
+- Never poll your own background job with `sleep`, `until`, `kill -0` or `tail` loops.
+- For CI, deploys and other external state, use one Monitor or `--watch` command, not repeated `sleep N; check` calls.
+- In a subagent, run jobs in the foreground if they fit the time limit. Otherwise return the exact command so the main session runs it.
+
+Parallel work
+- Batch independent reads and searches in one message. Do not send them one at a time.
+- Run light checks (typecheck, lint, scoped tests) in parallel. Run one heavy job at a time on this Mac: benchmark, browser suite, full build or simulation.
+- Before a heavy job, check `uptime`. If load is above 14 (the core count), wait or tell me what is using the machine.
+- Use at most 4 subagents at once when they build, test or benchmark. Never have several agents queue on one lock: the main session runs the benchmarks in order.
+
+Command structure
+- Keep edits, slow checks and commits in separate commands. Commit only after reading the check result.
+- Before a job over 10 minutes, run a small sample, then tell me the expected duration.
 
 ## Session scope
 - One session covers one deliverable (a PR, a document, a bug). Follow-ups to that deliverable stay in the session.
