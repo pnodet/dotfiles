@@ -15,6 +15,7 @@
 - When the deliverable is done and I ask for something unrelated, say so in one line before starting and suggest `/handoff <next task>`, then `/clear`. If I say continue, continue and don't raise it again.
 - Keep long-task state in the issue, spec or plan file, not only in the conversation: decisions made, what's done, what's next. Update it at each milestone.
 - Send searches or log reading that would produce a lot of output to a subagent, and bring back only the conclusion.
+- Each time you spawn a subagent, consider `model: "sonnet"` first. Use it when the task is well specified: searches, log reading, summaries, mechanical edits, running checks. Keep the session's model when the task needs hard judgment, such as design, subtle debugging or a final review.
 
 ## Commits and approvals
 - When a change I asked for is finished and its checks pass, commit it without asking. Stage only the files you changed for this task, never unrelated work already in the tree. If checks fail or could not run, say so and ask first.
